@@ -1,0 +1,203 @@
+{
+  "name": "code-flows",
+  "displayName": "Code Flows",
+  "description": "Walk a feature function by function: an AI writes the flow, the sidebar draws it and the editor marks it.",
+  "version": "0.2.0",
+  "publisher": "local-nhan",
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "codeFlows",
+          "title": "Code Flows",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "codeFlows": [
+        {
+          "type": "webview",
+          "id": "codeFlows.view",
+          "name": "Flows",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "codeFlows.next",
+        "title": "Next Step",
+        "category": "Code Flows",
+        "enablement": "codeFlows.active"
+      },
+      {
+        "command": "codeFlows.previous",
+        "title": "Previous Step",
+        "category": "Code Flows",
+        "enablement": "codeFlows.active"
+      },
+      {
+        "command": "codeFlows.goToStep",
+        "title": "Go to Step...",
+        "category": "Code Flows",
+        "enablement": "codeFlows.active"
+      },
+      {
+        "command": "codeFlows.close",
+        "title": "Close Flow",
+        "category": "Code Flows",
+        "enablement": "codeFlows.active"
+      },
+      {
+        "command": "codeFlows.open",
+        "title": "Open Flow...",
+        "category": "Code Flows"
+      },
+      {
+        "command": "codeFlows.copyInstructions",
+        "title": "Copy Agent Instructions",
+        "category": "Code Flows"
+      },
+      {
+        "command": "codeFlows.recheck",
+        "title": "Accept Current Code of This Step",
+        "category": "Code Flows",
+        "enablement": "codeFlows.active"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "codeFlows.next",
+        "key": "alt+]",
+        "when": "codeFlows.active && !inlineSuggestionVisible"
+      },
+      {
+        "command": "codeFlows.previous",
+        "key": "alt+[",
+        "when": "codeFlows.active && !inlineSuggestionVisible"
+      }
+    ],
+    "configuration": {
+      "title": "Code Flows",
+      "properties": {
+        "codeFlows.storagePath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Folder that holds the flow files. Empty = ~/.code-flows."
+        },
+        "codeFlows.retentionDays": {
+          "type": "integer",
+          "default": 30,
+          "minimum": 0,
+          "description": "Move unpinned flows not opened for this many days to the trash. 0 = never."
+        }
+      }
+    },
+    "colors": [
+      {
+        "id": "codeFlows.functionBackground",
+        "description": "Background of the functions of the open flow.",
+        "defaults": {
+          "dark": "#3b82f61a",
+          "light": "#2563eb14",
+          "highContrast": "#00000000",
+          "highContrastLight": "#00000000"
+        }
+      },
+      {
+        "id": "codeFlows.currentBackground",
+        "description": "Background of the function of the current step.",
+        "defaults": {
+          "dark": "#3b82f638",
+          "light": "#2563eb29",
+          "highContrast": "#ffffff26",
+          "highContrastLight": "#0f4a8526"
+        }
+      },
+      {
+        "id": "codeFlows.callBackground",
+        "description": "Background of the call that leads to the next step.",
+        "defaults": {
+          "dark": "#f59e0b33",
+          "light": "#d9770626",
+          "highContrast": "#00000000",
+          "highContrastLight": "#00000000"
+        }
+      },
+      {
+        "id": "codeFlows.callBorder",
+        "description": "Border of the call that leads to the next step.",
+        "defaults": {
+          "dark": "#f59e0bb3",
+          "light": "#b45309b3",
+          "highContrast": "#f38518",
+          "highContrastLight": "#b5200d"
+        }
+      },
+      {
+        "id": "codeFlows.callText",
+        "description": "Text after the call that names the next step.",
+        "defaults": {
+          "dark": "#fbbf24b3",
+          "light": "#92400ecc",
+          "highContrast": "#f38518",
+          "highContrastLight": "#b5200d"
+        }
+      },
+      {
+        "id": "codeFlows.ruler",
+        "description": "Scrollbar mark of the functions of the open flow.",
+        "defaults": {
+          "dark": "#3b82f680",
+          "light": "#2563eb80",
+          "highContrast": "#6fc3df",
+          "highContrastLight": "#0f4a85"
+        }
+      },
+      {
+        "id": "codeFlows.currentRuler",
+        "description": "Scrollbar mark of the function of the current step.",
+        "defaults": {
+          "dark": "#f59e0b",
+          "light": "#d97706",
+          "highContrast": "#f38518",
+          "highContrastLight": "#b5200d"
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "build": "node esbuild.mjs",
+    "check": "pnpm run typecheck && pnpm run test && pnpm run build",
+    "test:vscode": "node esbuild.mjs --tests && vscode-test",
+    "screenshots": "node esbuild.mjs && node --experimental-strip-types scripts/screenshots.mjs",
+    "package": "node esbuild.mjs --production && vsce package --no-dependencies --allow-missing-repository --skip-license --no-rewrite-relative-links"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^22",
+    "@types/vscode": "~1.100.0",
+    "@vscode/test-cli": "^0.0.16",
+    "@vscode/test-electron": "^4.0.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "typescript": "~5.9",
+    "vitest": "^5.1.2"
+  }
+}

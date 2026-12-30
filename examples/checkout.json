@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "title": "Checkout",
+  "summary": "The customer places an order, and a job sends the receipt later.",
+  "repo": "D:/work/shop/.git",
+  "commit": "4f2a9c1",
+  "createdAt": "2026-12-30T10:00:00Z",
+  "parts": [
+    {
+      "title": "Place the order",
+      "summary": "Starts when the customer clicks Pay.",
+      "steps": [
+        {
+          "id": "1",
+          "symbol": "onPay",
+          "file": "web/src/pages/Checkout.tsx",
+          "line": 42,
+          "note": "Sends the cart and shows the result.",
+          "next": [
+            { "to": "2", "call": "placeOrder(cart)", "label": "calls" },
+            { "to": "5", "call": "showError(error)", "label": "when the server refuses" }
+          ]
+        },
+        {
+          "id": "2",
+          "symbol": "placeOrder",
+          "file": "web/src/api/orders.ts",
+          "line": 18,
+          "note": "Sends the cart to the API.",
+          "next": [{ "to": "3", "call": "http.post('/orders', cart)", "label": "POST /orders" }]
+        },
+        {
+          "id": "3",
+          "symbol": "OrdersController.create",
+          "file": "server/src/orders/orders.controller.ts",
+          "line": 27,
+          "note": "Lets only a signed-in customer through.",
+          "next": [{ "to": "4", "call": "this.orders.create(user, body)", "label": "calls" }]
+        },
+        {
+          "id": "4",
+          "symbol": "OrdersService.create",
+          "file": "server/src/orders/orders.service.ts",
+          "line": 55,
+          "note": "Checks the stock, writes the order and puts the receipt in the queue."
+        },
+        {
+          "id": "5",
+          "symbol": "showError",
+          "file": "web/src/pages/Checkout.tsx",
+          "line": 71,
+          "note": "Keeps the cart and tells the customer what to do."
+        }
+      ]
+    },
+    {
+      "title": "Send the receipt",
+      "summary": "Starts when the worker takes the job from the queue.",
+      "steps": [
+        {
+          "id": "1",
+          "symbol": "ReceiptJob.run",
+          "file": "server/src/jobs/receipt.job.ts",
+          "line": 14,
+          "note": "Loads the order and sends the mail.",
+          "next": [{ "to": "2", "call": "this.mail.send(order.email, receipt)", "label": "calls" }]
+        },
+        {
+          "id": "2",
+          "symbol": "MailService.send",
+          "file": "server/src/mail/mail.service.ts",
+          "line": 33,
+          "note": "Sends one mail, and tries again when the mail server does not answer."
+        }
+      ]
+    }
+  ]
+}
