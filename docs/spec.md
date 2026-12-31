@@ -9,7 +9,7 @@ A local VS Code extension. An AI agent writes a "flow" (how a feature runs, func
 - TypeScript (strict), esbuild bundle, pnpm. No runtime dependencies. `engines.vscode`: `^1.100.0`.
 - Webview view: plain HTML/CSS/TS, SVG for connectors. No React, no Mermaid.
 - Vitest for pure logic. `@vscode/test-cli` + `@vscode/test-electron` for tests in a real VS Code.
-- Package to `.vsix` with `@vscode/vsce`. Publisher `local-nhan`, name `code-flows`, display name `Code Flows`, private, UNLICENSED.
+- Package to `.vsix` with `@vscode/vsce`. Publisher `duynhannguyen`, name `code-flows`, display name `Code Flows`, MIT.
 - Must work on Windows (primary). Path compares must ignore drive-letter case and slash direction.
 
 ## Storage

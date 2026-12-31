@@ -1,6 +1,6 @@
 # Code Flows
 
-A local VS Code extension. An AI agent writes a *flow* (how a feature runs, function by function) to a JSON file outside your repo. Code Flows draws it in the sidebar, tints every function of the flow, marks the call that leads to the next step, and lets you walk it with the keyboard.
+An AI agent writes a *flow* (how a feature runs, function by function) to a JSON file outside your repo. Code Flows draws it in the sidebar, tints every function of the flow, marks the call that leads to the next step, and lets you walk it with the keyboard.
 
 Nothing is ever written to your repo.
 
@@ -8,16 +8,20 @@ Nothing is ever written to your repo.
 
 ## Install
 
-```sh
-pnpm install
-pnpm run package
-code --install-extension code-flows-0.2.0.vsix
-```
+1. In VS Code, open the Extensions view, search for **Code Flows** by `duynhannguyen`, and install it. Or run:
 
-VS Code keeps extensions per profile. For a profile other than the default one, add `--profile <name>`, then run **Developer: Reload Window**.
+   ```sh
+   code --install-extension duynhannguyen.code-flows
+   ```
 
-For Claude Code, copy the skill: `cp -r skills/flow ~/.claude/skills/flow`.
-For other agents, run **Code Flows: Copy Agent Instructions** and paste the text into the agent.
+2. Teach your AI agent the format:
+   - **Claude Code:** install the skill.
+
+     ```sh
+     curl --create-dirs -o ~/.claude/skills/flow/SKILL.md https://raw.githubusercontent.com/duynhannguyen/code-flows/master/skills/flow/SKILL.md
+     ```
+
+   - **Other agents:** run **Code Flows: Copy Agent Instructions** and paste the text into the agent.
 
 ## Make a flow
 
@@ -60,8 +64,15 @@ The colours are the `codeFlows.*` theme colours; change them with `workbench.col
 ## Develop
 
 ```sh
+pnpm install
 pnpm run check         # typecheck, unit tests, build
 pnpm run test:vscode   # tests in a separate VS Code with its own profile
 pnpm run screenshots   # the sidebar at 220 and 320 px, dark and light, into .tmp/ (needs Edge)
-pnpm run package
+pnpm run package       # makes code-flows-<version>.vsix
 ```
+
+To try the package, run `code --install-extension code-flows-<version>.vsix`, then **Developer: Reload Window**. VS Code keeps extensions per profile; add `--profile <name>` for a profile other than the default one.
+
+## License
+
+[MIT](LICENSE)
