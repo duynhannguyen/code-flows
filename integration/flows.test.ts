@@ -57,7 +57,7 @@ const main = flow('Save draft', [
 
 describe('Code Flows', () => {
   before(async () => {
-    api = await vscode.extensions.getExtension<Api>('local-nhan.code-flows')!.activate();
+    api = await vscode.extensions.getExtension<Api>('duynhannguyen.code-flows')!.activate();
     await mkdir(flows, { recursive: true });
     await vscode.commands.executeCommand('codeFlows.view.focus');
   });
